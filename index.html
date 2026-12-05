@@ -7,17 +7,21 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="이운호와 탁금지, 결혼합니다">
   <meta property="og:description" content="2027년 3월 13일 토요일 오후 12시 30분 · 양재 엘블레스 다이아몬드홀">
-  <meta property="og:image" content="https://uhgjwedding.github.io/assets/cover.jpg">
+  <meta property="og:image" content="https://uhgjwedding.github.io/assets/photos/share-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="이운호와 탁금지의 웨딩 사진">
   <meta name="theme-color" content="#f8f5ee">
   <title>이운호와 탁금지, 결혼합니다</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main class="invitation">
     <header class="cover">
       <p class="eyebrow">Wedding Invitation</p>
       <div class="cover-photo">
-        <img src="assets/cover.jpg" width="960" height="1440" alt="초록빛 정원을 나란히 걷는 두 사람" fetchpriority="high">
+        <img src="assets/photos/04-dsc00299-1.jpg" width="1185" height="1800" alt="창가 소파에 나란히 앉은 이운호와 탁금지" fetchpriority="high">
         <div class="cover-petals" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span>
@@ -32,10 +36,13 @@
 
     <section class="letter" aria-labelledby="letter-title">
       <h2 id="letter-title">소중한 분들을 초대합니다</h2>
-      <p>서로의 평범한 하루가 특별해지는 순간들을 모아<br>
-        이제 한 가족으로 새로운 계절을 맞이하려 합니다.</p>
-      <p>저희의 첫걸음을 함께해 주시면<br>
-        오래도록 따뜻한 기억으로 간직하겠습니다.</p>
+      <p>소중한 인연으로 만나<br>
+        이제 부부의 연을 맺습니다.</p>
+      <p>봄날의 따스한 햇살처럼<br>
+        서로에게 다정한 사람이 되겠습니다.</p>
+      <p>기쁜 날, 귀한 걸음 하시어<br>
+        저희의 새로운 출발을<br>
+        축복해 주시면 감사하겠습니다.</p>
       <div class="families" role="group" aria-label="신랑과 신부 가족 소개">
         <!-- 신랑과 신부의 혼주 성함을 각각 입력하세요. -->
         <p><span>아버지 성함 · 어머니 성함의 아들</span> <strong>이운호</strong></p>
@@ -69,6 +76,15 @@
         </table>
         <p class="calendar-time"><time datetime="2027-03-13T12:30:00+09:00">3월 13일 토요일 오후 12시 30분</time></p>
       </div>
+      <div class="countdown" role="timer" aria-labelledby="countdown-heading" hidden>
+        <p class="countdown-heading" id="countdown-heading">예식까지 남은 시간</p>
+        <ul class="countdown-values">
+          <li><span data-countdown="days"></span>일</li>
+          <li><span data-countdown="hours"></span>시간</li>
+          <li><span data-countdown="minutes"></span>분</li>
+          <li><span data-countdown="seconds"></span>초</li>
+        </ul>
+      </div>
     </section>
 
     <section class="directions" id="directions" aria-labelledby="directions-title">
@@ -77,7 +93,7 @@
       <p class="venue-floor">스포타임 건물 지하 1층</p>
       <div class="address">
         <span id="venue-address">서울특별시 서초구 강남대로 213</span>
-        <button type="button" class="copy-button" id="copy-address" hidden>주소 복사</button>
+        <button type="button" class="copy-button" id="copy-address" data-copy-target="venue-address" data-copy-status="copy-status" data-copy-label="주소" hidden>주소 복사</button>
       </div>
       <p class="copy-status" id="copy-status" role="status"></p>
       <div class="venue-map" id="venue-map">
@@ -99,12 +115,37 @@
       <nav class="map-links" aria-label="양재 엘블레스 길찾기">
         <a href="https://map.naver.com/p/entry/place/37688101">네이버지도</a>
         <a href="https://place.map.kakao.com/607282159">카카오맵</a>
+        <a id="tmap-link" href="tmap://route?goalname=%EC%96%91%EC%9E%AC%20%EC%97%98%EB%B8%94%EB%A0%88%EC%8A%A4&amp;goalx=127.034950&amp;goaly=37.482767&amp;carType=1" aria-controls="tmap-help" aria-expanded="false" aria-label="TMAP 앱으로 길찾기">TMAP</a>
       </nav>
+      <div class="tmap-help" id="tmap-help" hidden>
+        <p>TMAP은 휴대폰에 앱이 설치되어 있어야 열립니다. 앱이 열리지 않으면 아래에서 장소를 확인할 수 있습니다.</p>
+        <div class="tmap-help-links">
+          <a href="https://map.naver.com/p/entry/place/37688101">네이버지도에서 보기</a>
+          <a href="https://play.google.com/store/apps/details?id=com.skt.tmap.ku&amp;hl=ko">Android 앱</a>
+          <a href="https://apps.apple.com/kr/app/id431589174">iPhone 앱</a>
+        </div>
+      </div>
       <div class="transport">
         <div class="info-panel">
           <h3>대중교통 안내</h3>
-          <p><strong>지하철</strong> 3호선·신분당선 양재역 9번 출구에서 엘블레스로 바로 연결됩니다.</p>
-          <p><strong>버스</strong> 양재역 또는 서초문화예술회관 정류장에서 하차하세요.</p>
+          <dl class="transit-list">
+            <div>
+              <dt>지하철</dt>
+              <dd>3호선·신분당선 양재역 9번 출구와 바로 연결</dd>
+            </div>
+            <div>
+              <dt>버스</dt>
+              <dd>
+                <p>양재역 또는 서초문화예술회관 정류장 하차</p>
+                <ul class="bus-routes">
+                  <li><strong>수원역 / 수원시청역</strong><span>3000 / 3002</span></li>
+                  <li><strong>영통역 / 망포역</strong><span>5100, G5100 / 1550-1</span></li>
+                  <li><strong>광교</strong><span>M5422, 3002, 3007, 3008, 5006</span></li>
+                  <li><strong>동탄역</strong><span>6001, 6004, M4434</span></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </div>
         <div class="info-panel">
           <h3>주차 안내</h3>
@@ -125,10 +166,19 @@
     <section class="gifts" aria-labelledby="gifts-title">
       <h2 id="gifts-title">마음 전하실 곳</h2>
       <p class="gifts-intro">두 사람의 시작을 축복해 주시는 마음에 감사드립니다.</p>
-      <!-- 공개할 계좌가 확정되면 아래 각 항목에 예금주, 은행, 계좌번호를 입력하세요. -->
       <details class="info-details">
         <summary>신랑 측 계좌 안내</summary>
-        <p>계좌 안내를 준비 중입니다.</p>
+        <p class="account-row">
+          <span>신한</span>
+          <span class="account-copy">
+            <span class="account-number" id="groom-account-number">110-503-377234</span>
+            <button type="button" class="copy-button copy-icon-button" aria-label="계좌번호 복사" title="계좌번호 복사" data-copy-target="groom-account-number" data-copy-status="account-copy-status" data-copy-label="계좌번호" hidden>
+              <span class="copy-icon" aria-hidden="true"></span>
+            </button>
+          </span>
+          <span>이운호</span>
+        </p>
+        <div class="copy-status account-copy-status" id="account-copy-status" role="status"></div>
       </details>
       <details class="info-details">
         <summary>신부 측 계좌 안내</summary>
@@ -138,59 +188,216 @@
 
     <section class="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title">우리의 사진</h2>
-      <div class="gallery-grid">
-        <a href="assets/cover.jpg" aria-label="정원을 걷는 사진 크게 보기">
-          <img src="assets/cover.jpg" width="960" height="1440" loading="lazy" alt="정원을 함께 걷는 두 사람">
+      <div class="gallery-grid" id="gallery-photos">
+        <a href="assets/photos/04-dsc00299-1.jpg" aria-label="웨딩 사진 1 크게 보기">
+          <img src="assets/photos/thumbs/04-dsc00299-1.jpg" width="395" height="600" loading="lazy" alt="창가 소파에 나란히 앉은 이운호와 탁금지">
         </a>
-        <a href="assets/gallery.jpg" aria-label="부케 사진 크게 보기">
-          <img src="assets/gallery.jpg" width="800" height="1200" loading="lazy" alt="아이보리 드레스 위로 두 사람이 손을 모아 든 흰색 부케">
+        <a href="assets/photos/05-dsc00371-1.jpg" aria-label="웨딩 사진 2 크게 보기">
+          <img src="assets/photos/thumbs/05-dsc00371-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 2">
+        </a>
+        <a href="assets/photos/20-02-dsc01400-1.jpg" aria-label="웨딩 사진 3 크게 보기">
+          <img src="assets/photos/thumbs/20-02-dsc01400-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 3">
+        </a>
+        <a href="assets/photos/28-dsc01898-1.jpg" aria-label="웨딩 사진 4 크게 보기">
+          <img src="assets/photos/thumbs/28-dsc01898-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 4">
+        </a>
+        <a href="assets/photos/27-dsc01680-1.jpg" aria-label="웨딩 사진 5 크게 보기">
+          <img src="assets/photos/thumbs/27-dsc01680-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 5">
+        </a>
+        <a href="assets/photos/32-dsc02208-1.jpg" aria-label="웨딩 사진 6 크게 보기">
+          <img src="assets/photos/thumbs/32-dsc02208-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 6">
+        </a>
+        <a href="assets/photos/33-dsc02333-1.jpg" aria-label="웨딩 사진 7 크게 보기">
+          <img src="assets/photos/thumbs/33-dsc02333-1.jpg" width="393" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 7">
+        </a>
+        <a href="assets/photos/34-dsc02400-1.jpg" aria-label="웨딩 사진 8 크게 보기">
+          <img src="assets/photos/thumbs/34-dsc02400-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 8">
+        </a>
+        <a href="assets/photos/03-dsc00478-13.jpg" aria-label="웨딩 사진 9 크게 보기">
+          <img src="assets/photos/thumbs/03-dsc00478-13.jpg" width="395" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 9">
+        </a>
+        <a href="assets/photos/06-dsc00710-1.jpg" aria-label="웨딩 사진 10 크게 보기">
+          <img src="assets/photos/thumbs/06-dsc00710-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 10">
+        </a>
+        <a href="assets/photos/07-dsc00571-1.jpg" aria-label="웨딩 사진 11 크게 보기">
+          <img src="assets/photos/thumbs/07-dsc00571-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 11">
+        </a>
+        <a href="assets/photos/08-dsc00112-1.jpg" aria-label="웨딩 사진 12 크게 보기">
+          <img src="assets/photos/thumbs/08-dsc00112-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 12">
+        </a>
+        <a href="assets/photos/11-dsc00535-1.jpg" aria-label="웨딩 사진 13 크게 보기">
+          <img src="assets/photos/thumbs/11-dsc00535-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 13">
+        </a>
+        <a href="assets/photos/12-dsc00771-1-1.jpg" aria-label="웨딩 사진 14 크게 보기">
+          <img src="assets/photos/thumbs/12-dsc00771-1-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 14">
+        </a>
+        <a href="assets/photos/13-dsc00780-1.jpg" aria-label="웨딩 사진 15 크게 보기">
+          <img src="assets/photos/thumbs/13-dsc00780-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 15">
+        </a>
+        <a href="assets/photos/14-dsc00949-1.jpg" aria-label="웨딩 사진 16 크게 보기">
+          <img src="assets/photos/thumbs/14-dsc00949-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 16">
+        </a>
+        <a href="assets/photos/15-dsc01010-1.jpg" aria-label="웨딩 사진 17 크게 보기">
+          <img src="assets/photos/thumbs/15-dsc01010-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 17">
+        </a>
+        <a href="assets/photos/16-17-dsc01272-1-1.jpg" aria-label="웨딩 사진 18 크게 보기">
+          <img src="assets/photos/thumbs/16-17-dsc01272-1-1.jpg" width="600" height="410" loading="lazy" alt="운호와 금지의 웨딩 사진 18">
+        </a>
+        <a href="assets/photos/18-dsc01319-1.jpg" aria-label="웨딩 사진 19 크게 보기">
+          <img src="assets/photos/thumbs/18-dsc01319-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 19">
+        </a>
+        <a href="assets/photos/19-dsc00859-1.jpg" aria-label="웨딩 사진 20 크게 보기">
+          <img src="assets/photos/thumbs/19-dsc00859-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 20">
+        </a>
+        <a href="assets/photos/20-01-dsc01354-1.jpg" aria-label="웨딩 사진 21 크게 보기">
+          <img src="assets/photos/thumbs/20-01-dsc01354-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 21">
+        </a>
+        <a href="assets/photos/23-01-dsc01436-1.jpg" aria-label="웨딩 사진 22 크게 보기">
+          <img src="assets/photos/thumbs/23-01-dsc01436-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 22">
+        </a>
+        <a href="assets/photos/23-02-dsc01518-1.jpg" aria-label="웨딩 사진 23 크게 보기">
+          <img src="assets/photos/thumbs/23-02-dsc01518-1.jpg" width="395" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 23">
+        </a>
+        <a href="assets/photos/25-dsc01605-1.jpg" aria-label="웨딩 사진 24 크게 보기">
+          <img src="assets/photos/thumbs/25-dsc01605-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 24">
+        </a>
+        <a href="assets/photos/31-dsc01963-1.jpg" aria-label="웨딩 사진 25 크게 보기">
+          <img src="assets/photos/thumbs/31-dsc01963-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 25">
+        </a>
+        <a href="assets/photos/dsc00094.jpg" aria-label="웨딩 사진 26 크게 보기">
+          <img src="assets/photos/thumbs/dsc00094.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 26">
+        </a>
+        <a href="assets/photos/dsc01742.jpg" aria-label="웨딩 사진 27 크게 보기">
+          <img src="assets/photos/thumbs/dsc01742.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 27">
         </a>
       </div>
+      <nav class="gallery-pagination" aria-label="사진 목록 페이지" hidden>
+        <button type="button" class="gallery-page--previous" aria-label="이전 사진 목록" aria-controls="gallery-photos">이전</button>
+        <p class="gallery-page-number" role="status"></p>
+        <button type="button" class="gallery-page--next" aria-label="다음 사진 목록" aria-controls="gallery-photos">다음</button>
+      </nav>
       <dialog class="gallery-viewer" aria-label="사진 크게 보기">
         <form method="dialog">
           <p class="gallery-position" role="status"></p>
           <button type="submit">닫기</button>
         </form>
         <div class="gallery-stage">
-          <img src="assets/cover.jpg" alt="">
+          <img src="assets/photos/thumbs/04-dsc00299-1.jpg" alt="">
           <button type="button" class="gallery-step gallery-step--previous" aria-label="이전 사진" hidden></button>
           <button type="button" class="gallery-step gallery-step--next" aria-label="다음 사진" hidden></button>
         </div>
       </dialog>
     </section>
 
-    <footer><p>함께해 주셔서 감사합니다.</p></footer>
+    <footer>
+      <p>함께해 주셔서 감사합니다.</p>
+      <p class="copyright">copyright 이운호 ♥ 탁금지. All rights reserved.</p>
+    </footer>
   </main>
 
   <script>
-    const copyButton = document.querySelector('#copy-address');
-    const address = document.querySelector('#venue-address');
-    const copyStatus = document.querySelector('#copy-status');
+    for (const button of document.querySelectorAll('[data-copy-target]')) {
+      const target = document.getElementById(button.dataset.copyTarget);
+      const status = document.getElementById(button.dataset.copyStatus);
+      const label = button.dataset.copyLabel;
 
-    copyButton.hidden = false;
-    copyButton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(address.textContent.trim());
-        copyStatus.textContent = '주소를 복사했습니다.';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(address);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        copyStatus.textContent = '선택된 주소를 직접 복사해 주세요.';
-      }
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          status.textContent = `${label}를 복사했습니다.`;
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          try {
+            if (document.execCommand?.('copy')) {
+              selection.removeAllRanges();
+              status.textContent = `${label}를 복사했습니다.`;
+              return;
+            }
+          } catch {
+            // Leave the text selected for manual copying if the browser blocks copying.
+          }
+          status.textContent = `선택된 ${label}를 직접 복사해 주세요.`;
+        }
+      });
+    }
+
+    const tmapLink = document.querySelector('#tmap-link');
+    const tmapHelp = document.querySelector('#tmap-help');
+    tmapLink.addEventListener('click', (event) => {
+      const mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!mobileDevice) event.preventDefault();
+      tmapHelp.hidden = false;
+      tmapLink.setAttribute('aria-expanded', 'true');
     });
+  </script>
+  <script>
+    const countdown = document.querySelector('.countdown');
+    const countdownFields = countdown.querySelectorAll('[data-countdown]');
+    const ceremonyTime = Date.parse(document.querySelector('.ceremony time').dateTime);
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((ceremonyTime - Date.now()) / 1000));
+      const values = {
+        days: Math.floor(remaining / 86400),
+        hours: Math.floor(remaining / 3600) % 24,
+        minutes: Math.floor(remaining / 60) % 60,
+        seconds: remaining % 60,
+      };
+      for (const field of countdownFields) {
+        field.textContent = String(values[field.dataset.countdown]).padStart(2, '0');
+      }
+      return remaining;
+    }
+
+    if (Number.isFinite(ceremonyTime)) {
+      countdown.hidden = false;
+      if (updateCountdown() > 0) {
+        const countdownTimer = setInterval(() => {
+          if (updateCountdown() === 0) clearInterval(countdownTimer);
+        }, 1000);
+      }
+    }
   </script>
   <script>
     const galleryGrid = document.querySelector('.gallery-grid');
     const galleryLinks = Array.from(galleryGrid.querySelectorAll('a'));
+    const galleryPagination = document.querySelector('.gallery-pagination');
+    const galleryPageNumber = galleryPagination.querySelector('.gallery-page-number');
+    const previousPage = galleryPagination.querySelector('.gallery-page--previous');
+    const nextPage = galleryPagination.querySelector('.gallery-page--next');
+    const photosPerPage = 4;
+    const galleryPageCount = Math.ceil(galleryLinks.length / photosPerPage);
     const galleryViewer = document.querySelector('.gallery-viewer');
     const galleryPhoto = galleryViewer.querySelector('img');
     const galleryPosition = galleryViewer.querySelector('.gallery-position');
     const previousPhoto = galleryViewer.querySelector('.gallery-step--previous');
     const nextPhoto = galleryViewer.querySelector('.gallery-step--next');
+    let galleryPage = 0;
     let currentPhoto = 0;
+
+    function showGalleryPage(page) {
+      galleryPage = Math.max(0, Math.min(page, galleryPageCount - 1));
+      const start = galleryPage * photosPerPage;
+      galleryLinks.forEach((link, index) => {
+        link.hidden = index < start || index >= start + photosPerPage;
+      });
+      galleryPageNumber.textContent = `${galleryPage + 1} / ${galleryPageCount}`;
+      previousPage.setAttribute('aria-disabled', String(galleryPage === 0));
+      nextPage.setAttribute('aria-disabled', String(galleryPage === galleryPageCount - 1));
+    }
+
+    if (galleryPageCount > 1) {
+      showGalleryPage(0);
+      galleryPagination.hidden = false;
+      previousPage.addEventListener('click', () => showGalleryPage(galleryPage - 1));
+      nextPage.addEventListener('click', () => showGalleryPage(galleryPage + 1));
+    }
 
     function showGalleryPhoto(index) {
       currentPhoto = (index + galleryLinks.length) % galleryLinks.length;
