@@ -346,6 +346,28 @@ html.viewer-open { overflow: hidden; }
   height: 100%;
 }
 
+.map-shield { position: absolute; inset: 0; z-index: 100; }
+.map-unlocked .map-shield { display: none; }
+
+.map-lock-toggle {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  z-index: 101;
+  min-height: 36px;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf6f0;
+  color: var(--olive);
+  font: 600 .8125rem/1.2 var(--sans);
+  box-shadow: 0 1px 4px #302e271f;
+  cursor: pointer;
+}
+
+/* Taller hit area without a bigger pill. */
+.map-lock-toggle::before { content: ""; position: absolute; inset: -6px; }
+
 .map-ready .map-fallback { visibility: hidden; }
 .map-ready .map-live { visibility: visible; }
 
@@ -410,7 +432,9 @@ html.viewer-open { overflow: hidden; }
 .info-panel p { margin: 0; color: var(--muted); }
 
 .transit-list { margin: 0; }
-.transit-list > div { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; }
+.transit-list > div { display: grid; grid-template-columns: 2.75rem 1fr; gap: .5rem; }
+/* Slightly smaller so the subway and bus lines each fit on one line on phones. */
+.transit-list dt, .transit-list dd, .transit-list dd > p { font-size: clamp(.8125rem, 3.9vw, .875rem); }
 .transit-list > div + div { margin-top: .55rem; }
 .transit-list dt { font-weight: 600; }
 .transit-list dd { min-width: 0; margin: 0; color: var(--muted); }

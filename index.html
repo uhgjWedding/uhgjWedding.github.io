@@ -116,6 +116,9 @@
         </figure>
         <div class="map-live" role="region" aria-label="양재 엘블레스 네이버 지도">
           <div class="map-canvas" id="naver-venue-map"></div>
+          <!-- While locked, this layer takes the touches so the page keeps scrolling over the map. -->
+          <div class="map-shield" aria-hidden="true"></div>
+          <button type="button" class="map-lock-toggle" aria-pressed="false">지도 움직이기</button>
         </div>
       </div>
       <nav class="map-links" aria-label="양재 엘블레스 길찾기">
@@ -617,14 +620,35 @@
         const maps = window.naver?.maps;
         if (!maps || mapAuthenticationFailed) return;
 
+        // The map starts locked: on phones a draggable map catches the finger and stops page
+        // scrolling (and makes in-app browsers flash their toolbars). "지도 움직이기" unlocks it.
+        const gestureOptions = (enabled) => ({
+          draggable: enabled,
+          pinchZoom: enabled,
+          scrollWheel: false,
+          keyboardShortcuts: enabled,
+          disableDoubleTapZoom: !enabled,
+          disableDoubleClickZoom: !enabled,
+          disableTwoFingerTapZoom: !enabled,
+        });
         const position = new maps.LatLng(37.482767, 127.034950);
         const map = new maps.Map('naver-venue-map', {
           center: position,
           zoom: 17,
-          scrollWheel: false,
-          zoomControl: true,
+          zoomControl: false,
+          ...gestureOptions(false),
         });
         new maps.Marker({ map, position, title: '양재 엘블레스' });
+
+        const lockToggle = venueMap.querySelector('.map-lock-toggle');
+        lockToggle.addEventListener('click', () => {
+          const unlocked = !venueMap.classList.contains('map-unlocked');
+          venueMap.classList.toggle('map-unlocked', unlocked);
+          map.setOptions({ ...gestureOptions(unlocked), zoomControl: unlocked });
+          lockToggle.setAttribute('aria-pressed', String(unlocked));
+          lockToggle.textContent = unlocked ? '지도 고정' : '지도 움직이기';
+          if (!unlocked) map.setCenter(position);
+        });
 
         maps.Event.once(map, 'tilesloaded', () => {
           if (!mapAuthenticationFailed) venueMap.classList.add('map-ready');
