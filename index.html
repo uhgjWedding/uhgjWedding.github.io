@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="이운호와 탁금지의 결혼식에 초대합니다.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uhgjwedding.github.io/">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="이운호와 탁금지, 결혼합니다">
   <meta property="og:description" content="2027년 3월 13일 토요일 오후 12시 30분 · 양재 엘블레스 다이아몬드홀">
   <meta property="og:image" content="https://uhgjwedding.github.io/assets/photos/share-cover.jpg">
@@ -12,9 +14,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="이운호와 탁금지의 웨딩 사진">
   <meta name="theme-color" content="#f8f5ee">
+  <meta name="twitter:card" content="summary_large_image">
   <title>이운호와 탁금지, 결혼합니다</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+  <!-- 제목: 나눔명조 / 인사말: 마루부리(style.css의 @font-face) / 안내 글: Pretendard -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main class="invitation">
@@ -35,6 +44,7 @@
     </header>
 
     <section class="letter" aria-labelledby="letter-title">
+      <p class="section-eyebrow" aria-hidden="true">Invitation</p>
       <h2 id="letter-title">소중한 분들을 초대합니다</h2>
       <p>소중한 인연으로 만나<br>
         이제 부부의 연을 맺습니다.</p>
@@ -51,6 +61,7 @@
     </section>
 
     <section class="schedule" aria-labelledby="schedule-title">
+      <p class="section-eyebrow" aria-hidden="true">Wedding Day</p>
       <h2 id="schedule-title">예식 일정</h2>
       <div class="calendar-card">
         <table class="calendar">
@@ -77,7 +88,7 @@
         <p class="calendar-time"><time datetime="2027-03-13T12:30:00+09:00">3월 13일 토요일 오후 12시 30분</time></p>
       </div>
       <div class="countdown" role="timer" aria-labelledby="countdown-heading" hidden>
-        <p class="countdown-heading" id="countdown-heading">예식까지 남은 시간</p>
+        <p class="countdown-heading" id="countdown-heading" data-dday>D-day</p>
         <ul class="countdown-values">
           <li><span data-countdown="days"></span>일</li>
           <li><span data-countdown="hours"></span>시간</li>
@@ -88,24 +99,18 @@
     </section>
 
     <section class="directions" id="directions" aria-labelledby="directions-title">
+      <p class="section-eyebrow" aria-hidden="true">Location</p>
       <h2 id="directions-title">오시는 길</h2>
       <p class="venue">양재 엘블레스 다이아몬드홀</p>
       <p class="venue-floor">스포타임 건물 지하 1층</p>
       <div class="address">
         <span id="venue-address">서울특별시 서초구 강남대로 213</span>
-        <button type="button" class="copy-button" id="copy-address" data-copy-target="venue-address" data-copy-status="copy-status" data-copy-label="주소" hidden>주소 복사</button>
+        <button type="button" class="copy-button" id="copy-address" data-copy-target="venue-address" data-copy-label="주소" hidden>주소 복사</button>
       </div>
-      <p class="copy-status" id="copy-status" role="status"></p>
       <div class="venue-map" id="venue-map">
         <figure class="map-fallback">
-          <div class="map-diagram" role="img" aria-label="강남대로와 남부순환로가 만나는 양재역 사거리 남서쪽에 9번 출구, 양재역 공영주차장, 엘블레스가 있습니다.">
-            <span class="map-road-label map-road-label--horizontal" aria-hidden="true">남부순환로</span>
-            <span class="map-road-label map-road-label--vertical" aria-hidden="true">강남대로</span>
-            <span class="map-station" aria-hidden="true">양재역</span>
-            <span class="map-point map-point--exit" aria-hidden="true"><span>9번 출구</span><span class="map-exit-number">9</span></span>
-            <span class="map-point map-point--parking" aria-hidden="true"><span>양재역 공영주차장</span><span class="map-parking-icon">P</span></span>
-            <span class="map-point map-point--venue" aria-hidden="true"><strong>엘블레스</strong><span class="map-pin"></span></span>
-          </div>
+          <img class="map-image" src="assets/photos/yangjae-map.jpg" width="1000" height="1000" loading="lazy" alt="양재역 약도: 신분당선 양재역 남쪽 출구 옆에 양재역 공영주차장과 엘블레스가 있습니다.">
+
           <figcaption>양재역 주변 약도</figcaption>
         </figure>
         <div class="map-live" role="region" aria-label="양재 엘블레스 네이버 지도">
@@ -149,36 +154,38 @@
         </div>
         <div class="info-panel">
           <h3>주차 안내</h3>
-          <p>예식장 옆 양재역 공영주차장(서울 서초구 강남대로 221)을 이용해 주세요. 하객은 2시간 무료 주차가 가능합니다.</p>
+          <p>예식장 옆 양재역 공영주차장(서울 서초구 강남대로 221)을 이용해 주세요.<br>
+            하객은 2시간 무료 주차가 가능합니다.</p>
         </div>
         <!-- 배차가 확정되면 집결 장소와 출발 시간을 입력하세요. -->
-        <details class="info-details">
-          <summary>신랑 측 배차 안내</summary>
-          <p>배차 안내를 준비 중입니다.</p>
-        </details>
-        <details class="info-details">
-          <summary>신부 측 배차 안내</summary>
-          <p>배차 안내를 준비 중입니다.</p>
-        </details>
+        <div class="info-panel">
+          <h3>배차 안내</h3>
+          <details class="info-details">
+            <summary>신랑 측 배차 안내</summary>
+            <p>배차 안내를 준비 중입니다.</p>
+          </details>
+          <details class="info-details">
+            <summary>신부 측 배차 안내</summary>
+            <p>배차 안내를 준비 중입니다.</p>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="gifts" aria-labelledby="gifts-title">
       <h2 id="gifts-title">마음 전하실 곳</h2>
-      <p class="gifts-intro">두 사람의 시작을 축복해 주시는 마음에 감사드립니다.</p>
       <details class="info-details">
         <summary>신랑 측 계좌 안내</summary>
         <p class="account-row">
-          <span>신한</span>
-          <span class="account-copy">
+          <span class="account-info">
+            <span>신한</span>
             <span class="account-number" id="groom-account-number">110-503-377234</span>
-            <button type="button" class="copy-button copy-icon-button" aria-label="계좌번호 복사" title="계좌번호 복사" data-copy-target="groom-account-number" data-copy-status="account-copy-status" data-copy-label="계좌번호" hidden>
-              <span class="copy-icon" aria-hidden="true"></span>
-            </button>
+            <span>이운호</span>
           </span>
-          <span>이운호</span>
+          <button type="button" class="copy-button copy-icon-button" aria-label="이운호 계좌번호 복사" title="계좌번호 복사" data-copy-target="groom-account-number" data-copy-label="이운호 님 계좌번호" hidden>
+            <span class="copy-icon" aria-hidden="true"></span>
+          </button>
         </p>
-        <div class="copy-status account-copy-status" id="account-copy-status" role="status"></div>
       </details>
       <details class="info-details">
         <summary>신부 측 계좌 안내</summary>
@@ -187,10 +194,11 @@
     </section>
 
     <section class="gallery" aria-labelledby="gallery-title">
+      <p class="section-eyebrow" aria-hidden="true">Gallery</p>
       <h2 id="gallery-title">우리의 사진</h2>
       <div class="gallery-grid" id="gallery-photos">
         <a href="assets/photos/04-dsc00299-1.jpg" aria-label="웨딩 사진 1 크게 보기">
-          <img src="assets/photos/thumbs/04-dsc00299-1.jpg" width="395" height="600" loading="lazy" alt="창가 소파에 나란히 앉은 이운호와 탁금지">
+          <img src="assets/photos/thumbs/04-dsc00299-1.jpg" width="395" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 1">
         </a>
         <a href="assets/photos/05-dsc00371-1.jpg" aria-label="웨딩 사진 2 크게 보기">
           <img src="assets/photos/thumbs/05-dsc00371-1.jpg" width="400" height="600" loading="lazy" alt="운호와 금지의 웨딩 사진 2">
@@ -282,46 +290,143 @@
           <button type="submit">닫기</button>
         </form>
         <div class="gallery-stage">
-          <img src="assets/photos/thumbs/04-dsc00299-1.jpg" alt="">
+          <img alt="">
           <button type="button" class="gallery-step gallery-step--previous" aria-label="이전 사진" hidden></button>
           <button type="button" class="gallery-step gallery-step--next" aria-label="다음 사진" hidden></button>
         </div>
       </dialog>
     </section>
 
+    <div class="share">
+      <p>청첩장을 함께 전해 주세요.</p>
+      <button type="button" class="copy-button share-button" data-copy-url data-copy-label="청첩장 링크" hidden>청첩장 링크 복사</button>
+    </div>
+
     <footer>
       <p>함께해 주셔서 감사합니다.</p>
       <p class="copyright">copyright 이운호 ♥ 탁금지. All rights reserved.</p>
     </footer>
   </main>
+  <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+
+  <!-- 배경음악: 파일을 바꾸려면 아래 src만 바꾸면 됩니다. 파일이 없으면 음악 버튼이 숨겨집니다. -->
+  <audio id="bgm" src="assets/audio/Always%20With%20Me.mp3" loop preload="metadata"></audio>
+  <button type="button" class="bgm-toggle" id="bgm-toggle" aria-pressed="false" aria-label="배경음악 켜기" hidden>
+    <span class="bgm-icon" aria-hidden="true"></span>
+  </button>
 
   <script>
-    for (const button of document.querySelectorAll('[data-copy-target]')) {
-      const target = document.getElementById(button.dataset.copyTarget);
-      const status = document.getElementById(button.dataset.copyStatus);
+    const copyStatus = document.querySelector('#copy-status');
+    const pageUrl = /^https?:$/.test(location.protocol)
+      ? location.origin + location.pathname
+      : document.querySelector('meta[property="og:url"]').content;
+
+    // Copy through a temporary textarea for browsers without the async clipboard API.
+    function copyWithTextarea(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.append(field);
+      field.select();
+      field.setSelectionRange(0, text.length);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      field.remove();
+      return copied;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        return copyWithTextarea(text);
+      }
+    }
+
+    for (const button of document.querySelectorAll('[data-copy-target], [data-copy-url]')) {
+      const target = button.dataset.copyTarget && document.getElementById(button.dataset.copyTarget);
       const label = button.dataset.copyLabel;
+      let resetTimer;
 
       button.hidden = false;
       button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(target.textContent.trim());
-          status.textContent = `${label}를 복사했습니다.`;
-        } catch {
+        const text = target ? target.textContent.trim() : pageUrl;
+        if (await copyText(text)) {
+          // Show a check mark on the button itself instead of a message under it.
+          button.classList.add('is-copied');
+          copyStatus.textContent = `${label}를 복사했습니다.`;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => button.classList.remove('is-copied'), 2000);
+        } else if (target) {
           const range = document.createRange();
           range.selectNodeContents(target);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          try {
-            if (document.execCommand?.('copy')) {
-              selection.removeAllRanges();
-              status.textContent = `${label}를 복사했습니다.`;
-              return;
-            }
-          } catch {
-            // Leave the text selected for manual copying if the browser blocks copying.
-          }
-          status.textContent = `선택된 ${label}를 직접 복사해 주세요.`;
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          copyStatus.textContent = `선택된 ${label}를 직접 복사해 주세요.`;
+        } else {
+          window.prompt(`${label}를 길게 눌러 복사해 주세요.`, text);
+        }
+      });
+    }
+
+    {
+      // Background music. Browsers block sound until the guest touches the page,
+      // so try right away and otherwise start on the first tap or key press.
+      const bgm = document.querySelector('#bgm');
+      const bgmToggle = document.querySelector('#bgm-toggle');
+      let pausedByGuest = false;
+      let resumeWhenVisible = false;
+
+      const setPlaying = (playing) => {
+        bgmToggle.classList.toggle('is-playing', playing);
+        bgmToggle.setAttribute('aria-pressed', String(playing));
+        bgmToggle.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기');
+      };
+      const playBgm = () => bgm.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+
+      const startOnFirstGesture = (event) => {
+        if (event.target.closest?.('#bgm-toggle')) return;
+        removeGestureListeners();
+        if (!pausedByGuest && bgm.paused) playBgm();
+      };
+      const removeGestureListeners = () => {
+        document.removeEventListener('pointerdown', startOnFirstGesture, true);
+        document.removeEventListener('keydown', startOnFirstGesture, true);
+      };
+
+      bgm.volume = 0.6;
+      // Show the button only when the music file exists and can be played.
+      const onBgmReady = () => {
+        bgmToggle.hidden = false;
+        document.addEventListener('pointerdown', startOnFirstGesture, true);
+        document.addEventListener('keydown', startOnFirstGesture, true);
+        playBgm().then(() => { if (!bgm.paused) removeGestureListeners(); });
+      };
+      if (bgm.readyState >= 1) onBgmReady();
+      else bgm.addEventListener('loadedmetadata', onBgmReady, { once: true });
+
+      bgmToggle.addEventListener('click', () => {
+        removeGestureListeners();
+        if (bgm.paused) {
+          pausedByGuest = false;
+          playBgm();
+        } else {
+          pausedByGuest = true;
+          bgm.pause();
+          setPlaying(false);
+        }
+      });
+
+      // Pause when the guest switches apps or tabs, and resume when they come back.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !bgm.paused) {
+          resumeWhenVisible = true;
+          bgm.pause();
+        } else if (!document.hidden && resumeWhenVisible) {
+          resumeWhenVisible = false;
+          playBgm();
         }
       });
     }
@@ -352,7 +457,19 @@
       for (const field of countdownFields) {
         field.textContent = String(values[field.dataset.countdown]).padStart(2, '0');
       }
+      updateDday();
       return remaining;
+    }
+
+    // D-day counts calendar days in Korean time: D-1 the day before, D-DAY on the day, D+1 after.
+    const ddayLabel = countdown.querySelector('[data-dday]');
+    function updateDday() {
+      const dayMs = 86400000;
+      const kstOffset = 9 * 3600000;
+      const today = Math.floor((Date.now() + kstOffset) / dayMs);
+      const weddingDay = Math.floor((ceremonyTime + kstOffset) / dayMs);
+      const diff = weddingDay - today;
+      ddayLabel.textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${-diff}`;
     }
 
     if (Number.isFinite(ceremonyTime)) {
@@ -399,12 +516,33 @@
       nextPage.addEventListener('click', () => showGalleryPage(galleryPage + 1));
     }
 
+    const galleryStage = galleryViewer.querySelector('.gallery-stage');
+    const preloadedPhotos = new Set();
+
+    // Hide the old photo while the next full-size one loads; the thumbnail shows behind it meanwhile.
+    galleryPhoto.addEventListener('load', () => galleryPhoto.classList.remove('is-loading'));
+    galleryPhoto.addEventListener('error', () => galleryPhoto.classList.remove('is-loading'));
+
+    function preloadPhoto(index) {
+      const href = galleryLinks[(index + galleryLinks.length) % galleryLinks.length].href;
+      if (preloadedPhotos.has(href)) return;
+      preloadedPhotos.add(href);
+      new Image().src = href;
+    }
+
     function showGalleryPhoto(index) {
       currentPhoto = (index + galleryLinks.length) % galleryLinks.length;
       const link = galleryLinks[currentPhoto];
-      galleryPhoto.src = link.href;
-      galleryPhoto.alt = link.querySelector('img').alt;
+      const thumb = link.querySelector('img');
+      if (galleryPhoto.src !== link.href) {
+        galleryStage.style.backgroundImage = `url("${thumb.currentSrc || thumb.src}")`;
+        galleryPhoto.classList.add('is-loading');
+        galleryPhoto.src = link.href;
+      }
+      galleryPhoto.alt = thumb.alt;
       galleryPosition.textContent = `사진 ${currentPhoto + 1} / ${galleryLinks.length}`;
+      preloadPhoto(currentPhoto + 1);
+      preloadPhoto(currentPhoto - 1);
     }
 
     if (typeof galleryViewer.showModal === 'function') {
@@ -415,6 +553,21 @@
         event.preventDefault();
         showGalleryPhoto(index);
         galleryViewer.showModal();
+        document.documentElement.classList.add('viewer-open');
+      });
+
+      // Keep the page behind the viewer from scrolling while it is open.
+      galleryViewer.addEventListener('close', () => {
+        document.documentElement.classList.remove('viewer-open');
+      });
+
+      // Tapping the dark backdrop outside the dialog closes it.
+      galleryViewer.addEventListener('click', (event) => {
+        if (event.target !== galleryViewer) return;
+        const box = galleryViewer.getBoundingClientRect();
+        const inside = event.clientX >= box.left && event.clientX <= box.right
+          && event.clientY >= box.top && event.clientY <= box.bottom;
+        if (!inside) galleryViewer.close();
       });
 
       if (galleryLinks.length > 1) {
@@ -427,6 +580,25 @@
             showGalleryPhoto(currentPhoto + (event.key === 'ArrowLeft' ? -1 : 1));
           }
         });
+
+        // Swipe left/right on the photo to move between photos.
+        let touchStart = null;
+        // While the guest has pinch-zoomed in, a horizontal drag means panning, not "next photo".
+        const isZoomedIn = () => (window.visualViewport?.scale ?? 1) > 1.05;
+        galleryStage.addEventListener('touchstart', (event) => {
+          touchStart = event.touches.length === 1 && !isZoomedIn()
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+            : null;
+        }, { passive: true });
+        galleryStage.addEventListener('touchend', (event) => {
+          if (!touchStart || isZoomedIn()) return;
+          const dx = event.changedTouches[0].clientX - touchStart.x;
+          const dy = event.changedTouches[0].clientY - touchStart.y;
+          touchStart = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            showGalleryPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+          }
+        }, { passive: true });
       }
     }
   </script>
@@ -458,11 +630,26 @@
         });
       };
 
-      const sdk = document.createElement('script');
-      sdk.async = true;
-      sdk.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=4bgbls0air';
-      sdk.addEventListener('load', initWeddingVenueMap, { once: true });
-      document.head.append(sdk);
+      // Load the Naver Maps SDK only when the directions section gets close,
+      // so it does not compete with the cover photo and fonts on first load.
+      const loadNaverMapSdk = () => {
+        const sdk = document.createElement('script');
+        sdk.async = true;
+        sdk.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=4bgbls0air';
+        sdk.addEventListener('load', initWeddingVenueMap, { once: true });
+        document.head.append(sdk);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const mapObserver = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          mapObserver.disconnect();
+          loadNaverMapSdk();
+        }, { rootMargin: '800px 0px' });
+        mapObserver.observe(venueMap);
+      } else {
+        loadNaverMapSdk();
+      }
     }
   </script>
 </body>
